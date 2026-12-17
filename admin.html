@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="./assets/logo-unnes.png">
   <title>Panel Validasi Admin SBVT — Sekolah Pascasarjana UNNES</title>
   <style>
     :root {
@@ -615,8 +616,8 @@
 <div id="viewLogin" class="login-box">
   <div class="login-header">
     <div class="login-logos">
-      <img class="js-logo-unnes hidden" alt="Logo UNNES" onerror="this.classList.add('hidden')">
-      <img class="js-logo-sip hidden" alt="Logo SPS" onerror="this.classList.add('hidden')">
+      <img src="./assets/logo-unnes.png" alt="Logo UNNES" onerror="this.classList.add('hidden')">
+      <img src="./assets/logo-sps.png" alt="Logo SPS" onerror="this.classList.add('hidden')">
     </div>
     <h2>PANEL VALIDASI ADMIN SBVT</h2>
     <p>Sekolah Pascasarjana UNNES</p>
@@ -638,8 +639,8 @@
 <div id="viewDashboard" class="dashboard hidden">
   <div class="topbar">
     <div class="topbar-left">
-      <img class="js-logo-unnes hidden" alt="Logo UNNES" onerror="this.classList.add('hidden')">
-      <img class="js-logo-sip hidden" alt="Logo SPS" onerror="this.classList.add('hidden')">
+      <img src="./assets/logo-unnes.png" alt="Logo UNNES" onerror="this.classList.add('hidden')">
+      <img src="./assets/logo-sps.png" alt="Logo SPS" onerror="this.classList.add('hidden')">
       <div class="topbar-title">
         <h1>PANEL VALIDASI &amp; REKAP SBVT</h1>
         <p>Sekolah Pascasarjana Universitas Negeri Semarang</p>
@@ -867,43 +868,6 @@
       throw new Error("Respons server bukan JSON. Pastikan akses deploy Web App = 'Anyone' (Siapa saja) dan URL /exec benar.");
     }
   }
-
-  function terapkanLogo(logos) {
-    if (!logos) return;
-    if (logos.unnes) {
-      document.querySelectorAll(".js-logo-unnes").forEach(img => {
-        img.src = logos.unnes;
-        img.classList.remove("hidden");
-      });
-    }
-    if (logos.sip) {
-      document.querySelectorAll(".js-logo-sip").forEach(img => {
-        img.src = logos.sip;
-        img.classList.remove("hidden");
-      });
-    }
-  }
-
-  async function muatLogoPortal() {
-    try {
-      const cached = sessionStorage.getItem("SBVT_LOGOS_V1");
-      if (cached) {
-        terapkanLogo(JSON.parse(cached));
-        return;
-      }
-      const res = await callGasApi("getPortalImages", { onlyLogos: true });
-      if (res && res.success && res.data) {
-        terapkanLogo(res.data);
-        try {
-          sessionStorage.setItem("SBVT_LOGOS_V1", JSON.stringify(res.data));
-        } catch (e) {}
-      }
-    } catch (err) {
-      // Abaikan diam-diam agar halaman login tetap bisa dipakai
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", muatLogoPortal);
 
   async function loginAdmin() {
     const pin = document.getElementById("inputPinAdmin").value.trim();
