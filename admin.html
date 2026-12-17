@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Validasi Admin SBVT — Sekolah Pascasarjana UNNES</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-dark: #144318;
+      --primary-light: #e8f5e9;
+      --accent: #fbc02d;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --bg: #f3f4f6;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px 14px; }
+
+    /* LOGIN PIN CARD */
+    .login-box {
+      max-width: 430px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .login-header {
+      background: linear-gradient(135deg, #144318, #2e7d32);
+      color: #fff;
+      padding: 22px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .login-logos {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      min-height: 0;
+    }
+    .login-logos img {
+      height: 46px;
+      background: #fff;
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .login-header h2 { margin: 0 0 4px; font-size: 18px; }
+    .login-header p { margin: 0; font-size: 13px; opacity: 0.92; }
+    .login-body { padding: 22px 24px; }
+    .login-body label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .login-body input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .login-body input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27,94,32,0.14);
+    }
+
+    /* MAIN DASHBOARD */
+    .dashboard {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #144318, #2e7d32);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 12px;
+      border-bottom: 4px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .topbar-left img {
+      height: 44px;
+      background: #fff;
+      padding: 4px 7px;
+      border-radius: 8px;
+    }
+    .topbar-title h1 { margin: 0; font-size: 18px; }
+    .topbar-title p { margin: 2px 0 0; font-size: 12.5px; opacity: 0.9; }
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { background: #9ca3af; color: #f9fafb; cursor: not-allowed; }
+    .btn-processing {
+      background: #6b7280 !important;
+      color: #ffffff !important;
+      cursor: wait !important;
+      box-shadow: none !important;
+    }
+    .btn-saved {
+      background: #cbd5e1 !important;
+      color: #475569 !important;
+      border: 1px solid #94a3b8 !important;
+      cursor: not-allowed !important;
+      box-shadow: none !important;
+    }
+    .btn-view {
+      background: #e2e8f0;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-view:hover { background: #cbd5e1; color: #1e293b; }
+    .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-light:hover { background: rgba(255,255,255,0.28); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f9fafb; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-wa:hover { background: #15803d; }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .kpi-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .kpi-total .kpi-val { color: #1f2937; }
+    .kpi-wait .kpi-val { color: #d97706; }
+    .kpi-valid .kpi-val { color: #15803d; }
+    .kpi-rev .kpi-val { color: #b91c1c; }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* PANEL CARD */
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    /* FILTERS */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-bar select, .filter-bar input[type="text"] {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .filter-bar input[type="text"] { flex: 1; min-width: 220px; }
+    .toggle-riwayat {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .toggle-riwayat input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 2px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    tr:hover td { background: #f9fafb; }
+    tr.row-arsip td {
+      background: #f8fafc;
+      opacity: 0.78;
+    }
+    tr.row-arsip:hover td { background: #f1f5f9; opacity: 0.92; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-wait { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-valid { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-rev { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .badge-arsip { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; margin-bottom: 3px; }
+    .badge-ulang { background: #e0e7ff; color: #3730a3; font-size: 10.5px; margin-top: 3px; }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .doc-chip {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .doc-chip:hover { background: #dbeafe; border-color: #93c5fd; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 650px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      background: linear-gradient(135deg, #144318, #2e7d32);
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+    }
+    .modal-header h3 { margin: 0; font-size: 16px; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body { padding: 18px 20px; }
+
+    /* KARTU PROFIL MAHASISWA ELEGAN */
+    .mhs-profile-card {
+      background: linear-gradient(180deg, #f4fbf5 0%, #ffffff 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.06);
+    }
+    .mhs-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #bbf7d0;
+    }
+    .mhs-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #144318, #2e7d32);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(20, 67, 24, 0.25);
+      letter-spacing: 0.5px;
+    }
+    .mhs-headline { flex: 1; min-width: 0; }
+    .mhs-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 5px;
+      line-height: 1.25;
+    }
+    .mhs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nim-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .type-pill.is-ulang {
+      background: #e0e7ff;
+      color: #3730a3;
+      border-color: #c7d2fe;
+    }
+    .mhs-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      padding-top: 12px;
+    }
+    .mhs-meta-item {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
+    .mhs-meta-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+    .mhs-meta-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+      word-break: break-word;
+    }
+
+    /* KOTAK RIWAYAT REVISI SEBELUMNYA */
+    .history-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .history-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #92400e;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .history-item {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+    .history-item:first-of-type { margin-top: 0; }
+    .history-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      color: #4b5563;
+      margin-bottom: 5px;
+    }
+    .history-note {
+      color: #1f2937;
+      line-height: 1.5;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .history-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .history-chip {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .history-chip:hover { background: #e2e8f0; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .form-group input[type="text"], .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .decision-opt {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .decision-opt.selected-valid { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+    .decision-opt.selected-revisi { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .chip-reason {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .chip-reason:hover { background: #fef3c7; }
+
+    /* CHECKBOX FASILITAS KIRIM EMAIL */
+    .email-toggle-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .email-toggle-card.is-checked {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .email-toggle-card.is-disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .email-toggle-card input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: #1d4ed8;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .email-toggle-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+      display: block;
+    }
+    .email-toggle-sub {
+      font-size: 12px;
+      color: #475569;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .alert { padding: 12px 14px; border-radius: 8px; font-size: 13.5px; margin-top: 12px; line-height: 1.5; }
+    .alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .alert-success { background: var(--primary-light); color: var(--primary); border: 1px solid #a5d6a7; }
+    .alert-warning { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; margin-top: 0; margin-bottom: 14px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .decision-grid, .mhs-detail-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar-actions, .tabs, .filter-bar, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .panel { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HALAMAN LOGIN PIN ADMIN -->
+<div id="viewLogin" class="login-box">
+  <div class="login-header">
+    <div class="login-logos">
+      <img class="js-logo-unnes hidden" alt="Logo UNNES" onerror="this.classList.add('hidden')">
+      <img class="js-logo-sip hidden" alt="Logo SPS" onerror="this.classList.add('hidden')">
+    </div>
+    <h2>PANEL VALIDASI ADMIN SBVT</h2>
+    <p>Sekolah Pascasarjana UNNES</p>
+  </div>
+  <div class="login-body">
+    <label for="inputPinAdmin">Masukkan PIN Petugas Validator</label>
+    <input type="password" id="inputPinAdmin" placeholder="••••••" onkeydown="if(event.key==='Enter') loginAdmin()">
+    <button class="btn" id="btnLoginAdmin" style="width:100%;justify-content:center;margin-top:14px;padding:12px;" onclick="loginAdmin()">
+      Masuk ke Panel Validasi
+    </button>
+    <div id="boxLoginMsg"></div>
+    <div style="text-align:center;margin-top:14px;">
+      <a href="./index.html" style="font-size:12.5px;color:#6b7280;text-decoration:none;">← Kembali ke Formulir Mahasiswa</a>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD UTAMA ADMIN -->
+<div id="viewDashboard" class="dashboard hidden">
+  <div class="topbar">
+    <div class="topbar-left">
+      <img class="js-logo-unnes hidden" alt="Logo UNNES" onerror="this.classList.add('hidden')">
+      <img class="js-logo-sip hidden" alt="Logo SPS" onerror="this.classList.add('hidden')">
+      <div class="topbar-title">
+        <h1>PANEL VALIDASI &amp; REKAP SBVT</h1>
+        <p>Sekolah Pascasarjana Universitas Negeri Semarang</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-light" id="btnRefresh" onclick="muatUlangData()">🔄 Segarkan Data</button>
+      <a class="btn btn-light" href="./index.html">📝 Form Mahasiswa</a>
+      <a class="btn btn-light" href="https://sps-unnes.github.io/app-sps-gateway/" onclick="bersihkanSesiAdmin()">🔒 Keluar</a>
+    </div>
+  </div>
+
+  <!-- RINGKASAN KPI (1 DATA TERBARU PER NIM) -->
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-total">
+      <div class="kpi-label">Total Pengajuan</div>
+      <div class="kpi-val" id="kpiTotal">0</div>
+      <div class="kpi-sub" id="kpiTotalSub"></div>
+    </div>
+    <div class="kpi-card kpi-wait">
+      <div class="kpi-label">Menunggu Validasi</div>
+      <div class="kpi-val" id="kpiWait">0</div>
+    </div>
+    <div class="kpi-card kpi-valid">
+      <div class="kpi-label">Sudah Valid</div>
+      <div class="kpi-val" id="kpiValid">0</div>
+    </div>
+    <div class="kpi-card kpi-rev">
+      <div class="kpi-label">Perlu Revisi</div>
+      <div class="kpi-val" id="kpiRev">0</div>
+    </div>
+  </div>
+
+  <!-- TAB MENU -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabBtnValidasi" onclick="pindahTab('validasi')">📋 Antrean &amp; Validasi Berkas</button>
+    <button class="tab-btn" id="tabBtnRekap" onclick="pindahTab('rekap')">📊 Rekap Laporan Prodi &amp; Petugas</button>
+  </div>
+
+  <!-- TAB 1: DAFTAR VALIDASI -->
+  <div id="panelValidasi" class="panel">
+    <div class="filter-bar">
+      <select id="filterStatus" onchange="renderTabelValidasi()">
+        <option value="MENUNGGU VALIDASI" selected>⏳ Menunggu Validasi</option>
+        <option value="PERLU REVISI">❌ Perlu Revisi</option>
+        <option value="VALID">✅ Sudah Valid</option>
+        <option value="ALL">📁 Semua Status</option>
+      </select>
+      <select id="filterProdi" onchange="renderTabelValidasi()">
+        <option value="ALL">Semua Program Studi</option>
+      </select>
+      <input type="text" id="filterSearch" placeholder="Cari NIM atau Nama Mahasiswa..." oninput="renderTabelValidasi()">
+      <label class="toggle-riwayat" for="cbTampilkanRiwayat">
+        <input type="checkbox" id="cbTampilkanRiwayat" onchange="renderTabelValidasi()">
+        <span id="labelToggleRiwayat">Tampilkan Riwayat Lama</span>
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu Masuk</th>
+            <th>Mahasiswa</th>
+            <th>Program Studi</th>
+            <th>Berkas Unggahan</th>
+            <th>Status Validasi</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyValidasi"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: REKAP LAPORAN -->
+  <div id="panelRekap" class="panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h3 style="margin:0;color:var(--primary);">Rekapitulasi per Program Studi &amp; Jenjang</h3>
+        <div style="font-size:12px;color:#6b7280;margin-top:2px;">Dihitung berdasarkan status terakhir setiap mahasiswa (tidak dihitung ganda).</div>
+      </div>
+      <button class="btn btn-outline no-print" onclick="window.print()">🖨️ Cetak / Simpan PDF Rekap</button>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Program Studi &amp; Jenjang</th>
+            <th>Total Mhs</th>
+            <th>Menunggu Validasi</th>
+            <th>Valid</th>
+            <th>Perlu Revisi</th>
+            <th>% Selesai</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyRekapProdi"></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:0;color:var(--primary);">Rekapitulasi Kinerja Petugas Validator</h3>
+    <div style="font-size:12px;color:#6b7280;margin:2px 0 12px;">Menghitung seluruh pemeriksaan berkas yang dilakukan petugas (termasuk riwayat revisi sebelumnya).</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Petugas Validator</th>
+            <th>Total Berkas Diperiksa</th>
+            <th>Valid</th>
+            <th>Perlu Revisi</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyRekapPetugas"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PEMERIKSAAN & VALIDASI -->
+<div id="modalValidasi" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modalHeaderTitle">Pemeriksaan Berkas SBVT Mahasiswa</h3>
+      <button class="modal-close" onclick="tutupModalValidasi()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="modalArsipNotice"></div>
+      <div id="modalMhsInfo"></div>
+      <div id="modalRiwayatBox"></div>
+
+      <div class="form-group">
+        <label>Tautan Berkas Mahasiswa (Klik untuk Membuka di Tab Baru):</label>
+        <div id="modalDocLinks" class="doc-links"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="modalPetugas">Nama Petugas Validator *</label>
+        <input type="text" id="modalPetugas" placeholder="Ketik nama petugas pemeriksa...">
+      </div>
+
+      <div class="form-group">
+        <label>Keputusan Validasi *</label>
+        <div class="decision-grid">
+          <div id="optValid" class="decision-opt selected-valid" onclick="pilihKeputusan('VALID')">
+            <input type="radio" name="radKeputusan" value="VALID" checked>
+            <span>✅ VALID (Setujui SBVT)</span>
+          </div>
+          <div id="optRevisi" class="decision-opt" onclick="pilihKeputusan('PERLU REVISI')">
+            <input type="radio" name="radKeputusan" value="PERLU REVISI">
+            <span>❌ PERLU REVISI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" id="groupQuickChips">
+        <label>Pilih Cepat Alasan Revisi (Opsional — Klik untuk Menambahkan):</label>
+        <div class="quick-chips">
+          <button type="button" class="chip-reason" onclick="tambahCatatanCepat('Spesimen Ijazah belum ditandatangani.')">+ Spesimen Ijazah belum TTD</button>
+          <button type="button" class="chip-reason" onclick="tambahCatatanCepat('Spesimen Transkrip belum ditandatangani.')">+ Spesimen Transkrip belum TTD</button>
+          <button type="button" class="chip-reason" onclick="tambahCatatanCepat('Penulisan judul Tesis/Disertasi (Bahasa Indonesia/Inggris) belum sesuai panduan.')">+ Judul Tesis/Disertasi belum sesuai</button>
+          <button type="button" class="chip-reason" onclick="tambahCatatanCepat('Surat Keabsahan Data belum bermaterai atau tanda tangan belum jelas.')">+ Surat Keabsahan belum bermaterai/TTD</button>
+          <button type="button" class="chip-reason" onclick="tambahCatatanCepat('Hasil scan/foto berkas buram atau terpotong, silakan unggah ulang yang lebih jelas.')">+ Berkas buram/terpotong</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="modalCatatan" id="labelCatatan">Catatan Tambahan (Opsional)</label>
+        <textarea id="modalCatatan" rows="3" placeholder="Tulis catatan untuk mahasiswa..."></textarea>
+      </div>
+
+      <label id="wrapCheckEmail" class="email-toggle-card" for="cbKirimEmail">
+        <input type="checkbox" id="cbKirimEmail" onchange="updateStatusCheckboxEmail()">
+        <div>
+          <span class="email-toggle-title">✉️ Kirim notifikasi hasil validasi ke Email mahasiswa</span>
+          <span class="email-toggle-sub" id="subCheckEmail">Centang jika ingin mengirim email pemberitahuan saat menyimpan.</span>
+        </div>
+      </label>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="tutupModalValidasi()">Tutup</button>
+        <button type="button" class="btn" id="btnSimpanKeputusan" onclick="kirimKeputusanAdmin()">Simpan Keputusan Validasi</button>
+      </div>
+
+      <div id="modalFeedback"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbzxd7lgAGpXqd2LQ74dRtEutG2CLp0S5C1yNGPCDsWnfMOOOuCS2gp1R0qdL6wqThd6gQ/exec";
+
+  let adminToken = ""; // Disimpan di memori agar aman pada komputer validator bersama
+  let dashboardData = null;
+  let selectedItem = null;
+  let selectedKeputusan = "VALID";
+  let isSavingKeputusan = false;
+
+  /**
+   * Wrapper komunikasi ke API Google Apps Script (menghindari CORS preflight)
+   */
+  async function callGasApi(action, payload) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      redirect: "follow",
+      body: JSON.stringify({
+        action: action,
+        payload: payload
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: Pastikan Web App sudah di-deploy dengan akses 'Anyone' (Siapa saja).`);
+    }
+
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      throw new Error("Respons server bukan JSON. Pastikan akses deploy Web App = 'Anyone' (Siapa saja) dan URL /exec benar.");
+    }
+  }
+
+  function terapkanLogo(logos) {
+    if (!logos) return;
+    if (logos.unnes) {
+      document.querySelectorAll(".js-logo-unnes").forEach(img => {
+        img.src = logos.unnes;
+        img.classList.remove("hidden");
+      });
+    }
+    if (logos.sip) {
+      document.querySelectorAll(".js-logo-sip").forEach(img => {
+        img.src = logos.sip;
+        img.classList.remove("hidden");
+      });
+    }
+  }
+
+  async function muatLogoPortal() {
+    try {
+      const cached = sessionStorage.getItem("SBVT_LOGOS_V1");
+      if (cached) {
+        terapkanLogo(JSON.parse(cached));
+        return;
+      }
+      const res = await callGasApi("getPortalImages", { onlyLogos: true });
+      if (res && res.success && res.data) {
+        terapkanLogo(res.data);
+        try {
+          sessionStorage.setItem("SBVT_LOGOS_V1", JSON.stringify(res.data));
+        } catch (e) {}
+      }
+    } catch (err) {
+      // Abaikan diam-diam agar halaman login tetap bisa dipakai
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", muatLogoPortal);
+
+  async function loginAdmin() {
+    const pin = document.getElementById("inputPinAdmin").value.trim();
+    const btn = document.getElementById("btnLoginAdmin");
+    const box = document.getElementById("boxLoginMsg");
+
+    if (!pin) {
+      box.innerHTML = `<div class="alert alert-error">Masukkan PIN Admin terlebih dahulu.</div>`;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.classList.add("btn-processing");
+    btn.textContent = "⏳ Memverifikasi PIN...";
+    box.innerHTML = "";
+
+    try {
+      const res = await callGasApi("verifikasiPinAdmin", { pin: pin });
+      if (!res.success) {
+        box.innerHTML = `<div class="alert alert-error">${escapeHtmlHtml(res.message || "PIN tidak valid.")}</div>`;
+        return;
+      }
+      adminToken = res.token;
+      dashboardData = res.data;
+      document.getElementById("viewLogin").classList.add("hidden");
+      document.getElementById("viewDashboard").classList.remove("hidden");
+      renderSemuaDashboard();
+    } catch (err) {
+      box.innerHTML = `<div class="alert alert-error">Error koneksi: ${escapeHtmlHtml(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("btn-processing");
+      btn.textContent = "Masuk ke Panel Validasi";
+    }
+  }
+
+  function bersihkanSesiAdmin() {
+    adminToken = "";
+    dashboardData = null;
+    document.getElementById("inputPinAdmin").value = "";
+  }
+
+  function logoutAdmin() {
+    bersihkanSesiAdmin();
+    document.getElementById("viewDashboard").classList.add("hidden");
+    document.getElementById("viewLogin").classList.remove("hidden");
+  }
+
+  async function muatUlangData() {
+    const btn = document.getElementById("btnRefresh");
+    btn.disabled = true;
+    btn.textContent = "⏳ Memuat...";
+
+    try {
+      const res = await callGasApi("getDataDashboardAdmin", { token: adminToken });
+      if (!res.success) {
+        if (res.unauthorized) logoutAdmin();
+        else alert(res.message);
+        return;
+      }
+      dashboardData = res.data;
+      renderSemuaDashboard();
+    } catch (err) {
+      alert("Gagal menyegarkan data: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🔄 Segarkan Data";
+    }
+  }
+
+  function pindahTab(tabName) {
+    const isVal = tabName === "validasi";
+    document.getElementById("tabBtnValidasi").classList.toggle("active", isVal);
+    document.getElementById("tabBtnRekap").classList.toggle("active", !isVal);
+    document.getElementById("panelValidasi").classList.toggle("hidden", !isVal);
+    document.getElementById("panelRekap").classList.toggle("hidden", isVal);
+  }
+
+  function renderSemuaDashboard() {
+    if (!dashboardData) return;
+    const s = dashboardData.summary;
+    const totalBerkas = s.totalBerkas || s.total;
+    const jumlahLama = Math.max(0, totalBerkas - s.total);
+
+    document.getElementById("kpiTotal").textContent = s.total;
+    document.getElementById("kpiTotalSub").textContent = jumlahLama > 0
+      ? `Mhs unik (dari ${totalBerkas} berkas)`
+      : "Mahasiswa unik";
+    document.getElementById("kpiWait").textContent = s.menunggu;
+    document.getElementById("kpiValid").textContent = s.valid;
+    document.getElementById("kpiRev").textContent = s.revisi;
+
+    document.getElementById("labelToggleRiwayat").textContent = jumlahLama > 0
+      ? `Tampilkan Riwayat Lama (${jumlahLama})`
+      : "Tampilkan Riwayat Lama";
+
+    const selProdi = document.getElementById("filterProdi");
+    const prevProdi = selProdi.value;
+    selProdi.innerHTML = `<option value="ALL">Semua Program Studi</option>`;
+    (dashboardData.prodiList || []).forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p;
+      opt.textContent = p;
+      selProdi.appendChild(opt);
+    });
+    if (prevProdi && Array.from(selProdi.options).some(o => o.value === prevProdi)) {
+      selProdi.value = prevProdi;
+    }
+
+    renderTabelValidasi();
+    renderTabelRekap();
+  }
+
+  function formatWaktuTabel(ts) {
+    const clean = String(ts || "").trim();
+    const match = clean.match(/^(\d{2}\/\d{2}\/\d{4})\s+(.+)$/);
+    if (match) {
+      return `<div style="font-weight:600;color:#374151;">${escapeHtmlHtml(match[1])}</div>` +
+             `<div style="font-size:11px;color:#6b7280;margin-top:2px;">${escapeHtmlHtml(match[2])}</div>`;
+    }
+    return escapeHtmlHtml(clean);
+  }
+
+  function renderTabelValidasi() {
+    const tbody = document.getElementById("tbodyValidasi");
+    const stFilter = document.getElementById("filterStatus").value;
+    const prodiFilter = document.getElementById("filterProdi").value;
+    const q = document.getElementById("filterSearch").value.trim().toLowerCase();
+    const showHistory = document.getElementById("cbTampilkanRiwayat").checked;
+
+    const filtered = (dashboardData.items || []).filter(item => {
+      if (!showHistory && item.isLatest === false) return false;
+      if (stFilter !== "ALL" && item.statusValidasi !== stFilter) return false;
+      if (prodiFilter !== "ALL" && item.prodi !== prodiFilter) return false;
+      if (q && !item.nim.toLowerCase().includes(q) && !item.nama.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:#6b7280;">Tidak ada data pengajuan yang sesuai dengan filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(item => {
+      let badgeCls = "badge-wait";
+      if (item.statusValidasi === "VALID") badgeCls = "badge-valid";
+      else if (item.statusValidasi === "PERLU REVISI") badgeCls = "badge-rev";
+
+      const isArsip = (item.isLatest === false);
+      const isUlang = String(item.statusPengajuan || "").toUpperCase().includes("ULANG");
+      const jmlRiwayat = (item.riwayatSebelumnya || []).length;
+      const namaPetugas = item.petugasNama || (item.petugas ? item.petugas.split("(")[0].trim() : "");
+
+      const docs = [];
+      if (item.urlIjazah && item.urlIjazah !== "-") docs.push(`<a class="doc-chip" href="${escapeHtmlHtml(item.urlIjazah)}" target="_blank" rel="noopener">1. Ijazah</a>`);
+      if (item.urlTranskrip && item.urlTranskrip !== "-") docs.push(`<a class="doc-chip" href="${escapeHtmlHtml(item.urlTranskrip)}" target="_blank" rel="noopener">2. Transkrip</a>`);
+      if (item.urlKeabsahan && item.urlKeabsahan !== "-") docs.push(`<a class="doc-chip" href="${escapeHtmlHtml(item.urlKeabsahan)}" target="_blank" rel="noopener">3. Keabsahan</a>`);
+      if (item.urlTracer && item.urlTracer !== "-") docs.push(`<a class="doc-chip" href="${escapeHtmlHtml(item.urlTracer)}" target="_blank" rel="noopener">4. Tracer</a>`);
+
+      return `
+        <tr class="${isArsip ? "row-arsip" : ""}">
+          <td style="white-space:nowrap;font-size:12px;color:#4b5563;">${formatWaktuTabel(item.timestamp)}</td>
+          <td>
+            <div style="font-weight:700;color:#111827;">${escapeHtmlHtml(item.nama)}</div>
+            <div style="font-size:12px;color:#374151;font-family:monospace;">NIM: ${escapeHtmlHtml(item.nim)}</div>
+            <div style="font-size:11.5px;color:#6b7280;">${escapeHtmlHtml(item.email)} | ${escapeHtmlHtml(item.telp)}</div>
+            ${isUlang ? `<div class="badge badge-ulang">${escapeHtmlHtml(item.statusPengajuan)}</div>` : ""}
+            ${(!isArsip && jmlRiwayat > 0) ? `<div style="font-size:11px;color:#92400e;margin-top:3px;font-weight:600;">🕘 Ada ${jmlRiwayat} riwayat revisi sebelumnya</div>` : ""}
+          </td>
+          <td>
+            <div style="font-weight:600;">${escapeHtmlHtml(item.prodi)}</div>
+            <div style="font-size:12px;color:#6b7280;">${escapeHtmlHtml(item.angkatanProgram)}</div>
+          </td>
+          <td><div class="doc-links">${docs.join("")}</div></td>
+          <td>
+            ${isArsip ? `<div class="badge badge-arsip">ARSIP / DIGANTIKAN</div><br>` : ""}
+            <span class="badge ${badgeCls}">${escapeHtmlHtml(item.statusValidasi)}</span>
+            ${namaPetugas ? `<div style="font-size:11.5px;color:#4b5563;margin-top:4px;">Oleh: ${escapeHtmlHtml(namaPetugas)}</div>` : ""}
+            ${item.catatan ? `<div style="font-size:11px;color:#6b7280;margin-top:2px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtmlHtml(item.catatan)}">Catatan: ${escapeHtmlHtml(item.catatan)}</div>` : ""}
+          </td>
+          <td>
+            ${isArsip
+              ? `<button class="btn btn-sm btn-view" onclick="bukaModalValidasi(${item.rowNumber})">Lihat</button>`
+              : `<button class="btn btn-sm" onclick="bukaModalValidasi(${item.rowNumber})">Periksa</button>`}
+          </td>
+        </tr>`;
+    }).join("");
+  }
+
+  function renderTabelRekap() {
+    const tbodyProdi = document.getElementById("tbodyRekapProdi");
+    const listProdi = dashboardData.rekapProdi || [];
+    if (listProdi.length === 0) {
+      tbodyProdi.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#6b7280;">Belum ada data pengajuan.</td></tr>`;
+    } else {
+      tbodyProdi.innerHTML = listProdi.map((p, i) => {
+        const pct = p.total > 0 ? Math.round((p.valid / p.total) * 100) : 0;
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td style="font-weight:600;">${escapeHtmlHtml(p.prodi)}</td>
+            <td><strong>${p.total}</strong></td>
+            <td><span class="badge badge-wait">${p.menunggu}</span></td>
+            <td><span class="badge badge-valid">${p.valid}</span></td>
+            <td><span class="badge badge-rev">${p.revisi}</span></td>
+            <td><strong>${pct}%</strong></td>
+          </tr>`;
+      }).join("");
+    }
+
+    const tbodyPetugas = document.getElementById("tbodyRekapPetugas");
+    const listPetugas = dashboardData.rekapPetugas || [];
+    if (listPetugas.length === 0) {
+      tbodyPetugas.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#6b7280;">Belum ada berkas yang diperiksa petugas.</td></tr>`;
+    } else {
+      tbodyPetugas.innerHTML = listPetugas.map((pt, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td style="font-weight:600;">${escapeHtmlHtml(pt.petugas)}</td>
+          <td><strong>${pt.total}</strong></td>
+          <td><span class="badge badge-valid">${pt.valid}</span></td>
+          <td><span class="badge badge-rev">${pt.revisi}</span></td>
+        </tr>`).join("");
+    }
+  }
+
+  function buatInisialNama(nama) {
+    const parts = String(nama || "M").trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function renderKotakRiwayat(riwayatList) {
+    const box = document.getElementById("modalRiwayatBox");
+    if (!riwayatList || riwayatList.length === 0) {
+      box.innerHTML = "";
+      return;
+    }
+
+    const itemsHtml = riwayatList.map(rw => {
+      let badgeCls = "badge-wait";
+      if (rw.statusValidasi === "VALID") badgeCls = "badge-valid";
+      else if (rw.statusValidasi === "PERLU REVISI") badgeCls = "badge-rev";
+
+      const oldLinks = [];
+      if (rw.urlIjazah && rw.urlIjazah !== "-") oldLinks.push(`<a class="history-chip" href="${escapeHtmlHtml(rw.urlIjazah)}" target="_blank" rel="noopener">Ijazah lama</a>`);
+      if (rw.urlTranskrip && rw.urlTranskrip !== "-") oldLinks.push(`<a class="history-chip" href="${escapeHtmlHtml(rw.urlTranskrip)}" target="_blank" rel="noopener">Transkrip lama</a>`);
+      if (rw.urlKeabsahan && rw.urlKeabsahan !== "-") oldLinks.push(`<a class="history-chip" href="${escapeHtmlHtml(rw.urlKeabsahan)}" target="_blank" rel="noopener">Keabsahan lama</a>`);
+      if (rw.urlTracer && rw.urlTracer !== "-") oldLinks.push(`<a class="history-chip" href="${escapeHtmlHtml(rw.urlTracer)}" target="_blank" rel="noopener">Tracer lama</a>`);
+
+      return `
+        <div class="history-item">
+          <div class="history-meta">
+            <span class="badge ${badgeCls}">${escapeHtmlHtml(rw.statusValidasi)}</span>
+            <strong>${escapeHtmlHtml(rw.statusPengajuan || "PENGAJUAN")}</strong>
+            <span>• ${escapeHtmlHtml(rw.timestamp)}</span>
+            ${rw.petugasNama ? `<span>• Oleh: <strong>${escapeHtmlHtml(rw.petugasNama)}</strong></span>` : ""}
+          </div>
+          ${rw.catatan
+            ? `<div class="history-note"><strong>Catatan:</strong> ${escapeHtmlHtml(rw.catatan)}</div>`
+            : `<div class="history-note" style="color:#6b7280;font-style:italic;">Tidak ada catatan tersimpan.</div>`}
+          ${oldLinks.length > 0 ? `<div class="history-links">${oldLinks.join("")}</div>` : ""}
+        </div>`;
+    }).join("");
+
+    box.innerHTML = `
+      <div class="history-box">
+        <div class="history-title">🕘 Riwayat Pengajuan / Revisi Sebelumnya (${riwayatList.length})</div>
+        ${itemsHtml}
+      </div>`;
+  }
+
+  function bukaModalValidasi(rowNumber) {
+    selectedItem = (dashboardData.items || []).find(it => it.rowNumber === rowNumber);
+    if (!selectedItem) return;
+
+    isSavingKeputusan = false;
+    const isArsip = (selectedItem.isLatest === false);
+
+    document.getElementById("modalHeaderTitle").textContent = isArsip
+      ? "Detail Arsip Pengajuan Sebelumnya (Hanya Lihat)"
+      : "Pemeriksaan Berkas SBVT Mahasiswa";
+
+    const arsipNotice = document.getElementById("modalArsipNotice");
+    if (isArsip) {
+      arsipNotice.innerHTML = `
+        <div class="alert alert-warning">
+          <strong>⚠️ Mode Arsip (Hanya Lihat):</strong> Baris pengajuan ini sudah digantikan oleh
+          <strong>${escapeHtmlHtml(selectedItem.digantikanOleh || "pengajuan terbaru")}</strong>.
+          Silakan periksa &amp; simpan keputusan pada baris pengajuan terbaru mahasiswa tersebut.
+        </div>`;
+    } else {
+      arsipNotice.innerHTML = "";
+    }
+
+    const inisial = buatInisialNama(selectedItem.nama);
+    const isUlang = String(selectedItem.statusPengajuan || "").toUpperCase().includes("ULANG");
+    const jenisBadge = selectedItem.statusPengajuan
+      ? `<span class="type-pill ${isUlang ? "is-ulang" : ""}">${escapeHtmlHtml(selectedItem.statusPengajuan)}</span>`
+      : "";
+
+    document.getElementById("modalMhsInfo").innerHTML = `
+      <div class="mhs-profile-card">
+        <div class="mhs-profile-top">
+          <div class="mhs-avatar">${escapeHtmlHtml(inisial)}</div>
+          <div class="mhs-headline">
+            <div class="mhs-name">${escapeHtmlHtml(selectedItem.nama)}</div>
+            <div class="mhs-badges">
+              <span class="nim-pill">NIM: ${escapeHtmlHtml(selectedItem.nim)}</span>
+              ${jenisBadge}
+            </div>
+          </div>
+        </div>
+        <div class="mhs-detail-grid">
+          <div class="mhs-meta-item">
+            <span class="mhs-meta-label">🎓 Program Studi</span>
+            <div class="mhs-meta-val">${escapeHtmlHtml(selectedItem.prodi || "-")}</div>
+          </div>
+          <div class="mhs-meta-item">
+            <span class="mhs-meta-label">📅 Angkatan &amp; Jalur</span>
+            <div class="mhs-meta-val">${escapeHtmlHtml(selectedItem.angkatanProgram || "-")}</div>
+          </div>
+          <div class="mhs-meta-item">
+            <span class="mhs-meta-label">✉️ Email Aktif</span>
+            <div class="mhs-meta-val">${escapeHtmlHtml(selectedItem.email || "-")}</div>
+          </div>
+          <div class="mhs-meta-item">
+            <span class="mhs-meta-label">📱 Nomor WhatsApp</span>
+            <div class="mhs-meta-val">${escapeHtmlHtml(selectedItem.telp || "-")}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    renderKotakRiwayat(selectedItem.riwayatSebelumnya || []);
+
+    const links = [];
+    if (selectedItem.urlIjazah !== "-") links.push(`<a class="doc-chip" href="${escapeHtmlHtml(selectedItem.urlIjazah)}" target="_blank" rel="noopener">📄 1. Spesimen Ijazah</a>`);
+    if (selectedItem.urlTranskrip !== "-") links.push(`<a class="doc-chip" href="${escapeHtmlHtml(selectedItem.urlTranskrip)}" target="_blank" rel="noopener">📄 2. Spesimen Transkrip</a>`);
+    if (selectedItem.urlKeabsahan !== "-") links.push(`<a class="doc-chip" href="${escapeHtmlHtml(selectedItem.urlKeabsahan)}" target="_blank" rel="noopener">📄 3. Surat Keabsahan</a>`);
+    if (selectedItem.urlTracer !== "-") links.push(`<a class="doc-chip" href="${escapeHtmlHtml(selectedItem.urlTracer)}" target="_blank" rel="noopener">📄 4. Bukti Tracer</a>`);
+    document.getElementById("modalDocLinks").innerHTML = links.join("");
+
+    const savedPetugas = localStorage.getItem("SBVT_LAST_VALIDATOR") || "";
+    const existingPetugas = selectedItem.petugasNama || (selectedItem.petugas ? selectedItem.petugas.split("(")[0].trim() : "");
+    const inpPetugas = document.getElementById("modalPetugas");
+    const taCatatan = document.getElementById("modalCatatan");
+    inpPetugas.value = existingPetugas || (isArsip ? "-" : savedPetugas);
+    inpPetugas.disabled = isArsip;
+    taCatatan.value = selectedItem.catatan || "";
+    taCatatan.disabled = isArsip;
+    document.getElementById("modalFeedback").innerHTML = "";
+
+    const optValid = document.getElementById("optValid");
+    const optRevisi = document.getElementById("optRevisi");
+    optValid.style.pointerEvents = isArsip ? "none" : "auto";
+    optRevisi.style.pointerEvents = isArsip ? "none" : "auto";
+    optValid.style.opacity = isArsip ? "0.75" : "1";
+    optRevisi.style.opacity = isArsip ? "0.75" : "1";
+
+    const btnSimpan = document.getElementById("btnSimpanKeputusan");
+    const cbEmail = document.getElementById("cbKirimEmail");
+    const wrapEmail = document.getElementById("wrapCheckEmail");
+    const hasEmail = Boolean(selectedItem.email && selectedItem.email.includes("@"));
+    cbEmail.checked = false;
+    cbEmail.disabled = isArsip || !hasEmail;
+    wrapEmail.classList.toggle("is-disabled", isArsip || !hasEmail);
+
+    if (isArsip) {
+      btnSimpan.disabled = true;
+      btnSimpan.className = "btn btn-saved";
+      btnSimpan.textContent = "🔒 Mode Lihat Arsip";
+    } else {
+      btnSimpan.disabled = false;
+      btnSimpan.className = "btn";
+    }
+
+    updateStatusCheckboxEmail();
+
+    const initialKeputusan = selectedItem.statusValidasi === "PERLU REVISI" ? "PERLU REVISI" : "VALID";
+    pilihKeputusan(initialKeputusan, true);
+    document.getElementById("modalValidasi").classList.remove("hidden");
+  }
+
+  function updateStatusCheckboxEmail() {
+    const cbEmail = document.getElementById("cbKirimEmail");
+    const wrapEmail = document.getElementById("wrapCheckEmail");
+    const subEmail = document.getElementById("subCheckEmail");
+    const btnSimpan = document.getElementById("btnSimpanKeputusan");
+    const isArsip = Boolean(selectedItem && selectedItem.isLatest === false);
+
+    if (isArsip) {
+      wrapEmail.classList.remove("is-checked");
+      subEmail.textContent = "Baris arsip (hanya lihat) — pengiriman email dinonaktifkan.";
+      return;
+    }
+
+    const hasEmail = Boolean(selectedItem && selectedItem.email && selectedItem.email.includes("@"));
+    wrapEmail.classList.toggle("is-checked", cbEmail.checked && hasEmail);
+
+    if (!hasEmail) {
+      subEmail.textContent = "Mahasiswa tidak memiliki alamat email valid di data pengajuan.";
+      if (!isSavingKeputusan) btnSimpan.textContent = "Simpan Keputusan Validasi";
+      return;
+    }
+
+    if (cbEmail.checked) {
+      subEmail.innerHTML = `Email notifikasi <strong>akan dikirim</strong> ke: <strong>${escapeHtmlHtml(selectedItem.email)}</strong>`;
+      if (!isSavingKeputusan) btnSimpan.textContent = "Simpan & Kirim Email Notifikasi";
+    } else {
+      subEmail.textContent = "Tidak dicentang — keputusan hanya disimpan ke sistem tanpa mengirim email.";
+      if (!isSavingKeputusan) btnSimpan.textContent = "Simpan Keputusan Validasi";
+    }
+  }
+
+  function tutupModalValidasi() {
+    document.getElementById("modalValidasi").classList.add("hidden");
+    selectedItem = null;
+    isSavingKeputusan = false;
+  }
+
+  function pilihKeputusan(keputusan, forceInit) {
+    if (selectedItem && selectedItem.isLatest === false && !forceInit) return;
+
+    selectedKeputusan = keputusan;
+    const isValid = keputusan === "VALID";
+    const isArsip = Boolean(selectedItem && selectedItem.isLatest === false);
+
+    document.getElementById("optValid").className = "decision-opt" + (isValid ? " selected-valid" : "");
+    document.getElementById("optRevisi").className = "decision-opt" + (!isValid ? " selected-revisi" : "");
+    document.querySelector(`input[name="radKeputusan"][value="${keputusan}"]`).checked = true;
+
+    document.getElementById("groupQuickChips").classList.toggle("hidden", isValid || isArsip);
+    document.getElementById("labelCatatan").textContent = isValid
+      ? "Catatan Tambahan (Opsional)"
+      : "Catatan Perbaikan untuk Mahasiswa (Wajib Diisi) *";
+    document.getElementById("modalCatatan").placeholder = isValid
+      ? "Opsional: tulis catatan jika diperlukan..."
+      : "Jelaskan bagian berkas yang perlu diperbaiki mahasiswa...";
+  }
+
+  function tambahCatatanCepat(teks) {
+    if (selectedItem && selectedItem.isLatest === false) return;
+    const ta = document.getElementById("modalCatatan");
+    ta.value = ta.value.trim() ? ta.value.trim() + "\n- " + teks : "- " + teks;
+  }
+
+  async function kirimKeputusanAdmin() {
+    if (!selectedItem || isSavingKeputusan || selectedItem.isLatest === false) return;
+
+    const petugas = document.getElementById("modalPetugas").value.trim();
+    const catatan = document.getElementById("modalCatatan").value.trim();
+    const kirimEmail = document.getElementById("cbKirimEmail").checked;
+    const fb = document.getElementById("modalFeedback");
+    const btn = document.getElementById("btnSimpanKeputusan");
+
+    if (!petugas) {
+      fb.innerHTML = `<div class="alert alert-error">Harap isi Nama Petugas Validator terlebih dahulu.</div>`;
+      return;
+    }
+    if (selectedKeputusan === "PERLU REVISI" && !catatan) {
+      fb.innerHTML = `<div class="alert alert-error">Harap isi Catatan Perbaikan untuk mahasiswa sebelum mengirim status revisi.</div>`;
+      return;
+    }
+
+    isSavingKeputusan = true;
+    localStorage.setItem("SBVT_LAST_VALIDATOR", petugas);
+
+    btn.disabled = true;
+    btn.className = "btn btn-processing";
+    btn.textContent = kirimEmail ? "⏳ Menyimpan & Mengirim Email..." : "⏳ Menyimpan Keputusan...";
+    fb.innerHTML = "";
+
+    try {
+      const res = await callGasApi("simpanKeputusanValidasi", {
+        token: adminToken,
+        rowNumber: selectedItem.rowNumber,
+        petugas: petugas,
+        keputusan: selectedKeputusan,
+        catatan: catatan,
+        kirimEmail: kirimEmail
+      });
+
+      if (!res.success) {
+        isSavingKeputusan = false;
+        btn.disabled = false;
+        btn.className = "btn";
+        updateStatusCheckboxEmail();
+
+        if (res.unauthorized) {
+          tutupModalValidasi();
+          logoutAdmin();
+          return;
+        }
+        fb.innerHTML = `<div class="alert alert-error">❌ ${escapeHtmlHtml(res.message)}</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.className = "btn btn-saved";
+      btn.textContent = kirimEmail ? "✔️ Tersimpan & Email Terkirim" : "✔️ Keputusan Sudah Tersimpan";
+
+      dashboardData = res.data;
+      renderSemuaDashboard();
+
+      const waBtnHtml = res.waUrl
+        ? `<div style="margin-top:10px;">
+             <a href="${escapeHtmlHtml(res.waUrl)}" target="_blank" rel="noopener" class="btn btn-wa">📲 Kirim Notifikasi WhatsApp Sekarang</a>
+           </div>`
+        : "";
+
+      fb.innerHTML = `
+        <div class="alert alert-success">
+          ✅ <strong>Berhasil!</strong> ${escapeHtmlHtml(res.message)}
+          ${waBtnHtml}
+        </div>`;
+    } catch (err) {
+      isSavingKeputusan = false;
+      btn.disabled = false;
+      btn.className = "btn";
+      updateStatusCheckboxEmail();
+      fb.innerHTML = `<div class="alert alert-error">❌ Error sistem: ${escapeHtmlHtml(err.message)}</div>`;
+    }
+  }
+
+  function escapeHtmlHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+</script>
+
+</body>
+</html>
