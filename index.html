@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="./assets/logo-unnes.png">
   <title>Portal Validasi SBVT Sekolah Pascasarjana UNNES</title>
   <style>
     :root {
@@ -360,15 +361,15 @@
 <div class="container">
   <div id="topStickyWrapper" class="top-sticky-wrapper">
     <div class="header">
-      <div id="wrapLogoUnnes" class="logo-wrap hidden">
-        <img id="imgLogoUnnes" alt="Logo UNNES" onerror="document.getElementById('wrapLogoUnnes').classList.add('hidden')">
+      <div id="wrapLogoUnnes" class="logo-wrap">
+        <img id="imgLogoUnnes" src="./assets/logo-unnes.png" alt="Logo UNNES" onerror="document.getElementById('wrapLogoUnnes').classList.add('hidden')">
       </div>
       <div class="header-text">
         <h1>FORMULIR PENGAJUAN SBVT MAHASISWA SPS UNNES</h1>
         <p>Surat Bebas Validasi Transkrip — SBVT</p>
       </div>
-      <div id="wrapLogoSip" class="logo-wrap hidden">
-        <img id="imgLogoSip" alt="Logo Sekolah Pascasarjana UNNES" onerror="document.getElementById('wrapLogoSip').classList.add('hidden')">
+      <div id="wrapLogoSip" class="logo-wrap">
+        <img id="imgLogoSip" src="./assets/logo-sps.png" alt="Logo Sekolah Pascasarjana UNNES" onerror="document.getElementById('wrapLogoSip').classList.add('hidden')">
       </div>
     </div>
 
@@ -383,8 +384,8 @@
           Berdasarkan <a href="https://jdih.unnes.ac.id/web/view/9dd351c6-7658-4031-9e29-2546f5b25d8c" target="_blank" rel="noopener noreferrer" class="prereq-link">Peraturan Rektor UNNES Nomor 104 Tahun 2024 tentang Pedoman Yudisium UNNES</a>, pastikan seluruh <strong>Filter Validasi Transkrip (SBVT) pada SIKADU sudah berstatus hijau ditampilan SBVT mahasiswa - <a href="https://apps.unnes.ac.id/23" target="_blank" rel="noopener noreferrer" class="prereq-link">https://apps.unnes.ac.id/23</a></strong> seperti gambar di bawah ini. Jika masih ada yang berwarna merah, silakan diselesaikan terlebih dahulu pada unit terkait.
         </p>
 
-        <div id="wrapFilterSikadu" class="sikadu-img-wrap hidden">
-          <img id="imgFilterSikadu" alt="Filter Validasi Transkrip SIKADU" onerror="document.getElementById('wrapFilterSikadu').classList.add('hidden')">
+        <div id="wrapFilterSikadu" class="sikadu-img-wrap">
+          <img id="imgFilterSikadu" src="./assets/filter-sikadu.png" alt="Filter Validasi Transkrip SIKADU" onerror="document.getElementById('wrapFilterSikadu').classList.add('hidden')">
         </div>
 
         <div class="guide-box">
@@ -401,20 +402,20 @@
             <li>
               <strong>Poin 4 (Verifikasi Berkas Kelulusan — BAKK):</strong><br>
               Unggah berkas pada menu <em>Verifikasi Berkas Kelulusan</em> di SIKADU, kemudian <strong>tunggu proses verifikasi oleh petugas BAKK</strong>:
-              <div id="wrapMenuVerifikasi" class="guide-shot hidden">
-                <img id="imgMenuVerifikasi" alt="Menu Verifikasi Berkas Kelulusan SIKADU" onerror="gagalMuatGambarPanduan('wrapMenuVerifikasi', 'fallbackMenuVerifikasi')">
+              <div id="wrapMenuVerifikasi" class="guide-shot">
+                <img id="imgMenuVerifikasi" src="./assets/menu-verifikasi.png" alt="Menu Verifikasi Berkas Kelulusan SIKADU" onerror="gagalMuatGambarPanduan('wrapMenuVerifikasi', 'fallbackMenuVerifikasi')">
                 <div class="guide-shot-cap">Tampilan menu Verifikasi Berkas Kelulusan pada SIKADU</div>
               </div>
-              <span id="fallbackMenuVerifikasi">(<a href="https://drive.google.com/file/d/1Jh7dXAUj_LfOeRII-XNEUhpu-UxAGXLK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="prereq-link">Lihat contoh tampilan menu</a>)</span>
+              <span id="fallbackMenuVerifikasi" class="hidden">(<a href="https://drive.google.com/file/d/1Jh7dXAUj_LfOeRII-XNEUhpu-UxAGXLK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="prereq-link">Lihat contoh tampilan menu</a>)</span>
               <ul class="guide-sublist">
                 <li>Jika <strong>sukses diverifikasi</strong>, akan muncul <span class="badge-green">notifikasi warna hijau</span> dan poin tercentang hijau.</li>
                 <li>
                   Jika <strong>ada berkas yang bermasalah</strong>, akan muncul <span class="badge-orange">notifikasi warna oranye</span> beserta catatan perbaikan (seperti contoh di bawah) — silakan perbaiki dan unggah ulang berkas sesuai catatan tersebut:
-                  <div id="wrapNotifOrange" class="guide-shot hidden">
-                    <img id="imgNotifOrange" alt="Contoh Notifikasi Oranye Berkas Bermasalah" onerror="gagalMuatGambarPanduan('wrapNotifOrange', 'fallbackNotifOrange')">
+                  <div id="wrapNotifOrange" class="guide-shot">
+                    <img id="imgNotifOrange" src="./assets/notif-orange.png" alt="Contoh Notifikasi Oranye Berkas Bermasalah" onerror="gagalMuatGambarPanduan('wrapNotifOrange', 'fallbackNotifOrange')">
                     <div class="guide-shot-cap">Contoh notifikasi warna oranye apabila terdapat berkas yang bermasalah</div>
                   </div>
-                  <span id="fallbackNotifOrange">(<a href="https://drive.google.com/file/d/1ediiDH0aEt2s1YEmIEIRTQV-3GZ82Kfp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="prereq-link">Lihat contoh notifikasi oranye</a>)</span>
+                  <span id="fallbackNotifOrange" class="hidden">(<a href="https://drive.google.com/file/d/1ediiDH0aEt2s1YEmIEIRTQV-3GZ82Kfp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="prereq-link">Lihat contoh notifikasi oranye</a>)</span>
                 </li>
               </ul>
             </li>
@@ -573,70 +574,6 @@
     if (wrap) wrap.classList.add("hidden");
     if (fallback) fallback.classList.remove("hidden");
   }
-
-  function terapkanGambarPortal(imgs) {
-    if (!imgs) return;
-    if (imgs.unnes) {
-      document.getElementById("imgLogoUnnes").src = imgs.unnes;
-      document.getElementById("wrapLogoUnnes").classList.remove("hidden");
-    }
-    if (imgs.sip) {
-      document.getElementById("imgLogoSip").src = imgs.sip;
-      document.getElementById("wrapLogoSip").classList.remove("hidden");
-    }
-    if (imgs.filterSikadu) {
-      document.getElementById("imgFilterSikadu").src = imgs.filterSikadu;
-      document.getElementById("wrapFilterSikadu").classList.remove("hidden");
-    }
-    if (imgs.menuVerifikasi) {
-      document.getElementById("imgMenuVerifikasi").src = imgs.menuVerifikasi;
-      document.getElementById("wrapMenuVerifikasi").classList.remove("hidden");
-      document.getElementById("fallbackMenuVerifikasi").classList.add("hidden");
-    }
-    if (imgs.notifOrange) {
-      document.getElementById("imgNotifOrange").src = imgs.notifOrange;
-      document.getElementById("wrapNotifOrange").classList.remove("hidden");
-      document.getElementById("fallbackNotifOrange").classList.add("hidden");
-    }
-  }
-
-  async function muatGambarPortal() {
-    try {
-      const cachedAll = sessionStorage.getItem("SBVT_PORTAL_IMAGES_V1");
-      if (cachedAll) {
-        const parsed = JSON.parse(cachedAll);
-        terapkanGambarPortal(parsed);
-        if (parsed.unnes && parsed.sip && parsed.filterSikadu && parsed.menuVerifikasi && parsed.notifOrange) {
-          return;
-        }
-      } else {
-        const cachedLogos = sessionStorage.getItem("SBVT_LOGOS_V1");
-        if (cachedLogos) {
-          terapkanGambarPortal(JSON.parse(cachedLogos));
-        }
-      }
-    } catch (e) {}
-
-    try {
-      const res = await callGasApi("getPortalImages", { onlyLogos: false });
-      if (res && res.success && res.data) {
-        terapkanGambarPortal(res.data);
-        try {
-          sessionStorage.setItem("SBVT_LOGOS_V1", JSON.stringify({
-            unnes: res.data.unnes || "",
-            sip: res.data.sip || ""
-          }));
-        } catch (e) {}
-        try {
-          sessionStorage.setItem("SBVT_PORTAL_IMAGES_V1", JSON.stringify(res.data));
-        } catch (e) {}
-      }
-    } catch (err) {
-      // Formulir tetap bisa digunakan meskipun gambar gagal dimuat; fallback link tetap aktif
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", muatGambarPortal);
 
   function aktifkanStickyAtas(aktif) {
     const wrapper = document.getElementById("topStickyWrapper");
